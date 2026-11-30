@@ -1,5 +1,5 @@
 /*
- * parser.h - Tree parser and binary integrity checker for SYSSEC
+ * parser.h - Tree parser and binary integrity checker
  * 
  * Provides:
  * - Verbose /dev, /sys, /bin, /sbin, /usr/bin, /usr/sbin traversal
