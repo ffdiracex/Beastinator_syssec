@@ -4,7 +4,7 @@
  * Compile: cc -Wall -Wextra -O2 -c parser.c -o parser.o
  */
 
-#define __BSD_VISIBLE 1
+#define __BSD_VISIBLE 1  /* linker will go BANANAS if we do not include this flag */
 
 #include "parser.h"
 #include "syssec.h"
