@@ -118,7 +118,7 @@ fn type_str(e: &ParsedEntry) -> &'static str {
     else if e.is_fifo { "FIFO" }
     else if e.is_socket { "SOCK" }
     else if e.is_regular { "FILE" }
-    else { "????" }
+    else { "???" } // anything else ?
 }
 
 fn print_indent(depth: i32) {
