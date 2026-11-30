@@ -1,4 +1,4 @@
-//! core scanner state and result manangement for FreeBSD
+//! core scanner state and result manangement, i.e. core component of Beastinator
 //!
 use crate::colors::*;
 use libc::{c_char, gid_t, mode_t, off_t, uid_t};
