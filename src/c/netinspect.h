@@ -1,5 +1,5 @@
 /*
- * netinspect.h - Live Network Inspector for SYSSEC
+ * netinspect.h
  * 
  * Provides:
  * - Live connection tracking (TCP/UDP IPv4/IPv6)
@@ -9,7 +9,7 @@
  * - Suspicious pattern detection
  * - Historical tracking with diff analysis
  * 
- * Copyright (c) 2024 SYSSEC Project
+ * COPYRIGHT (C) 2026-2027 Beastinator Project
  */
 
 #ifndef SYSSEC_NETINSPECT_H
