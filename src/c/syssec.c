@@ -1,10 +1,9 @@
 /*
- * syssec.c - SYSSEC: System Security Tools for FreeBSD
- * 
- * Enhanced version with verbose progressive output.
+ * syssec.c - Beastinator main file, a system security tool for FreeBSD
  * 
  * Compile: cc -Wall -Wextra -O2 syssec.c -o syssec -lm
- * Run:     sudo ./syssec [-v] [-o output.html]
+ * Run:     sudo ./syssec [-v] [-o output.html] for documentation
+ * COPYRIGHT (C) 2026-2027 Beastinator Project
  */
 
 #include "syssec.h"
