@@ -1,3 +1,9 @@
+/*
+*  syssec.h - definitions and functions for syssec.c
+*
+*  COPYRIGHT (C) 2026-2027 Beastinator Project
+*
+*/
 #ifndef SYSSEC_H
 #define SYSSEC_H
 
