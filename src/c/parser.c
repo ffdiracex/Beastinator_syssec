@@ -2,6 +2,8 @@
  * parser.c - Tree parser and binary integrity checker for SYSSEC
  * 
  * Compile: cc -Wall -Wextra -O2 -c parser.c -o parser.o
+ *
+ * COPYRIGHT (C) 2026-2027 Beastinator Project
  */
 
 #define __BSD_VISIBLE 1  /* linker will go BANANAS if we do not include this flag */
