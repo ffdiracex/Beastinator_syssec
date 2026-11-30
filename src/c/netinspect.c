@@ -2,6 +2,8 @@
  * netinspect.c - Live Network Inspector for SYSSEC
  * 
  * Compile: cc -Wall -Wextra -O2 -c netinspect.c -o netinspect.o
+
+ COPYRIGHT (C) 2026-2027 Beastinator Project
  */
 
 #define __BSD_VISIBLE 1
