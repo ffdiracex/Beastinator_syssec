@@ -365,4 +365,4 @@ BSD 2-Clause. See `LICENSE` for the full text.
 
 ---
 
-*SYSSEC is a read-only auditor. It does not modify system state, does not enforce policy, and does not perform remediation. Pair it with a real configuration-management or IDS tool for active defence.*
+*Beastinator is a read-only auditor. It does not modify system state, does not enforce policy, and does not perform remediation. Pair it with a real configuration-management or IDS tool for active defence.*
