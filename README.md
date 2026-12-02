@@ -1,10 +1,10 @@
-# Beastinator Syssec
+# Beastinator
 
 **A FreeBSD security audit and system inspection tool, written in Rust.**
 
 <img src="Screenshot_2026-09-14-22-11-39-92_e4424258c8b8649f6e67d283a50a2cbc.jpg" alt="mascot"/>
 
-Beastinator Syssec performs a comprehensive, non-invasive security scan of a FreeBSD system — users, processes, filesystem permissions, disks, devices, network sockets, kernel state, SSH configuration, SUID binaries, and binary integrity. It produces a human-readable console report, per-item verbose output, or a self-contained HTML report you can archive or share.
+Beastinator performs a comprehensive, non-invasive security scan of a FreeBSD system — users, processes, filesystem permissions, disks, devices, network sockets, kernel state, SSH configuration, SUID binaries, and binary integrity. It produces a human-readable console report, per-item verbose output, or a self-contained HTML report you can archive or share.
 
 The original implementation was a C program using native BSD syscalls, see src/c; this is a full Rust rewrite using the `libc` crate for direct syscall access on `x86_64-unknown-freebsd` and `aarch64-unknown-freebsd`.
 
@@ -18,7 +18,7 @@ The original implementation was a C program using native BSD syscalls, see src/c
 - [Installing](#installing)
 - [Usage](#usage)
 - [Example output](#example-output)
-- [What SYSSEC checks](#what-syssec-checks)
+- [What it checks](#what-it-checks)
 - [HTML reports](#html-reports)
 - [Exit codes](#exit-codes)
 - [Privileges](#privileges)
@@ -222,7 +222,7 @@ With `-v`, the deep tree parsing phase prints every entry under `/dev`, `/sys`, 
 
 ---
 
-## What SYSSEC checks
+## What it checks
 
 | Category | Checks performed |
 |---|---|
