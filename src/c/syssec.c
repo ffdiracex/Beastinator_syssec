@@ -1376,11 +1376,11 @@ void syssec_scan(syssec_t *s, int skip_network) {
 
 void syssec_print_banner(void) {
     printf(COL_CYAN);
-    printf("╔═══════════════════════════════════════════════════════════════╗\n");
+    printf("================================================================\n");
     printf("║                    SYSSEC - Security Scanner                      ║\n");
     printf("║                    FreeBSD Security Audit                         ║\n");
     printf("║                    Version %-8s                              ║\n", SYSSEC_VERSION);
-    printf("╚═══════════════════════════════════════════════════════════════╝\n");
+    printf("========================================================================\n");
     printf(COL_RESET);
 }
 
@@ -1388,29 +1388,29 @@ void syssec_print_summary(syssec_t *s) {
     if (!s) return;
     
     printf("\n");
-    printf(COL_BOLD "═══════════════════════════════════════════════════════════════\n");
+    printf(COL_BOLD "=================================================\n");
     printf("                    SCAN SUMMARY\n");
-    printf("═══════════════════════════════════════════════════════════════\n" COL_RESET);
+    printf("=========================================================\n" COL_RESET);
     printf("\n");
     printf("  Hostname:   %s\n", s->hostname);
     printf("  Kernel:     %s\n", s->os_release);
     printf("  Timestamp:  %s", ctime(&s->timestamp));
     printf("\n");
-    printf("  %s✓ Passed:%s   %d\n", COL_GREEN, COL_RESET, s->passed);
-    printf("  %s⚠ Warnings:%s %d\n", COL_YELLOW, COL_RESET, s->warnings);
-    printf("  %s✗ Failed:%s   %d\n", COL_RED, COL_RESET, s->failures);
+    printf("  %s Passed:%s   %d\n", COL_GREEN, COL_RESET, s->passed);
+    printf("  %s Warnings:%s %d\n", COL_YELLOW, COL_RESET, s->warnings);
+    printf("  %s Failed:%s   %d\n", COL_RED, COL_RESET, s->failures);
     printf("  %sTotal:%s      %d\n", COL_BOLD, COL_RESET, s->count);
     printf("\n");
     
     if (s->failures > 0) {
         printf(COL_RED COL_BOLD);
-        printf("  ⚠ %d CRITICAL issues found - address immediately!\n", s->failures);
+        printf("   %d CRITICAL issues found - address immediately!\n", s->failures);
         printf(COL_RESET);
     } else if (s->warnings > 0) {
-        printf(COL_YELLOW "  ⚠ %d warnings found - review recommendations\n" COL_RESET,
+        printf(COL_YELLOW "  %d warnings found - review recommendations\n" COL_RESET,
                s->warnings);
     } else {
-        printf(COL_GREEN "  ✓ All checks passed\n" COL_RESET);
+        printf(COL_GREEN "  All checks passed\n" COL_RESET);
     }
     printf("\n");
 }
@@ -1418,9 +1418,9 @@ void syssec_print_summary(syssec_t *s) {
 void syssec_print_results(syssec_t *s) {
     if (!s) return;
     
-    printf(COL_BOLD "═══════════════════════════════════════════════════════════════\n");
+    printf(COL_BOLD "=================================================\n");
     printf("                    DETAILED RESULTS\n");
-    printf("═══════════════════════════════════════════════════════════════\n" COL_RESET);
+    printf("=============================================================\n" COL_RESET);
     
     const char *last_category = "";
     
@@ -1436,9 +1436,9 @@ void syssec_print_results(syssec_t *s) {
         const char *symbol;
         
         switch (r->status) {
-            case STATUS_PASS: color = COL_GREEN;  symbol = "✓"; break;
-            case STATUS_WARN: color = COL_YELLOW; symbol = "⚠"; break;
-            case STATUS_FAIL: color = COL_RED;    symbol = "✗"; break;
+            case STATUS_PASS: color = COL_GREEN;  symbol = "g"; break;
+            case STATUS_WARN: color = COL_YELLOW; symbol = "W"; break;
+            case STATUS_FAIL: color = COL_RED;    symbol = "x"; break;
             default:          color = COL_BLUE;   symbol = "?"; break;
         }
         
@@ -1563,8 +1563,8 @@ int syssec_save_report(syssec_t *s, const char *path) {
         
         const char *cls = "pass";
         const char *symbol = "✓";
-        if (r->status == STATUS_WARN) { cls = "warn"; symbol = "⚠"; }
-        if (r->status == STATUS_FAIL) { cls = "fail"; symbol = "✗"; }
+        if (r->status == STATUS_WARN) { cls = "warn"; symbol = "W"; }
+        if (r->status == STATUS_FAIL) { cls = "fail"; symbol = "x"; }
         
         fprintf(fp, "<div class=\"check %s\">\n", cls);
         fprintf(fp, "<strong>%s %s</strong><br>\n", symbol, r->name);
