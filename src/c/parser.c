@@ -154,7 +154,7 @@ static int walk_recursive(const char *path, int depth, int max_depth,
     if (!dir) {
         if (verbose) {
             print_indent(depth);
-            printf(COL_RED "✗ cannot open %s: %s" COL_RESET "\n",
+            printf(COL_RED " cannot open %s: %s" COL_RESET "\n",
                    path, strerror(errno));
         }
         return -1;
@@ -256,10 +256,10 @@ int parser_walk_dir(const char *root, int max_depth, int verbose,
     memset(result, 0, sizeof(*result));
     
     if (verbose) {
-        printf("\n" COL_BOLD COL_CYAN "═══════════════════════════════════════════════════════════════\n");
+        printf("\n" COL_BOLD COL_CYAN "═══════════════════════════════════════\n");
         printf("  Parsing tree: %s (max depth: %d)\n", root,
                max_depth == 0 ? -1 : max_depth);
-        printf("═══════════════════════════════════════════════════════════════\n" COL_RESET);
+        printf("═══════════════════════════════════════════════════════\n" COL_RESET);
     }
     
     return walk_recursive(root, 0, max_depth, verbose, result);
@@ -293,7 +293,7 @@ int parser_parse_sys(parse_result_t *result, int verbose) {
     struct stat st;
     if (stat("/sys", &st) < 0) {
         if (verbose) {
-            printf("  " COL_YELLOW "⚠ /sys not mounted (expected on FreeBSD)" COL_RESET "\n");
+            printf("  " COL_YELLOW " /sys not mounted (expected on FreeBSD)" COL_RESET "\n");
         }
         memset(result, 0, sizeof(*result));
         return 0;
@@ -638,9 +638,9 @@ int parser_integrity_check_standard(binary_integrity_t *integrity, int verbose) 
             const char *symbol;
             
             switch (status) {
-                case 0: color = COL_GREEN; symbol = "✓"; break;
-                case 1: color = COL_YELLOW; symbol = "⚠"; break;
-                case 2: color = COL_RED; symbol = "✗"; break;
+                case 0: color = COL_GREEN; symbol = "g"; break;
+                case 1: color = COL_YELLOW; symbol = "W"; break;
+                case 2: color = COL_RED; symbol = "x"; break;
                 default: color = COL_RESET; symbol = "?"; break;
             }
             
