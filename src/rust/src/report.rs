@@ -27,17 +27,17 @@ pub fn print_summary(s: &Syssec) {
     println!("  Timestamp:  {}", ctime(s.timestamp));
     println!();
     println!("  {}✓ Passed:{}   {}", GREEN, RESET, s.passed);
-    println!("  {}⚠ Warnings:{} {}", YELLOW, RESET, s.warnings);
+    println!("  {} Warnings:{} {}", YELLOW, RESET, s.warnings);
     println!("  {}✗ Failed:{}   {}", RED, RESET, s.failures);
     println!("  {}Total:{}      {}", BOLD, RESET, s.results.len());
     println!();
 
     if s.failures > 0 {
         println!("{}{}", RED, BOLD);
-        println!("  ⚠ {} CRITICAL issues found - address immediately!", s.failures);
+        println!("   {} CRITICAL issues found - address immediately!", s.failures);
         println!("{}", RESET);
     } else if s.warnings > 0 {
-        println!("{}  ⚠ {} warnings found - review recommendations{}", YELLOW, s.warnings, RESET);
+        println!("{}   {} warnings found - review recommendations{}", YELLOW, s.warnings, RESET);
     } else {
         println!("{}  ✓ All checks passed{}", GREEN, RESET);
     }
@@ -56,9 +56,9 @@ pub fn print_results(s: &Syssec) {
             last_category = &r.category;
         }
         let (color, symbol) = match r.status {
-            Status::Pass => (GREEN, "✓"),
-            Status::Warn => (YELLOW, "⚠"),
-            Status::Fail => (RED, "✗"),
+            Status::Pass => (GREEN, "g"),
+            Status::Warn => (YELLOW, "W"),
+            Status::Fail => (RED, "x"),
             Status::Unknown => (BLUE, "?"),
         };
         println!("  {}{} {:<25}{} {}",
@@ -150,9 +150,9 @@ pub fn save_report(s: &Syssec, path: &str) -> std::io::Result<()> {
     writeln!(f, "<p><strong>Timestamp:</strong> {}</p>", ctime(s.timestamp))?;
 
     writeln!(f, "<div class=\"summary\">")?;
-    writeln!(f, "<div class=\"summary-item pass\"><strong>✓ Passed:</strong> {}</div>", s.passed)?;
-    writeln!(f, "<div class=\"summary-item warn\"><strong>⚠ Warnings:</strong> {}</div>", s.warnings)?;
-    writeln!(f, "<div class=\"summary-item fail\"><strong>✗ Failed:</strong> {}</div>", s.failures)?;
+    writeln!(f, "<div class=\"summary-item pass\"><strong>g Passed:</strong> {}</div>", s.passed)?;
+    writeln!(f, "<div class=\"summary-item warn\"><strong>W Warnings:</strong> {}</div>", s.warnings)?;
+    writeln!(f, "<div class=\"summary-item fail\"><strong>x Failed:</strong> {}</div>", s.failures)?;
     writeln!(f, "<div class=\"summary-item\"><strong>Total:</strong> {}</div>", s.results.len())?;
     writeln!(f, "</div>")?;
 
@@ -164,9 +164,9 @@ pub fn save_report(s: &Syssec, path: &str) -> std::io::Result<()> {
             last_category = r.category.clone();
         }
         let (cls, symbol) = match r.status {
-            Status::Pass => ("pass", "✓"),
-            Status::Warn => ("warn", "⚠"),
-            Status::Fail => ("fail", "✗"),
+            Status::Pass => ("pass", "g"),
+            Status::Warn => ("warn", "W"),
+            Status::Fail => ("fail", "x"),
             _ => ("pass", "?"),
         };
         writeln!(f, "<div class=\"check {}\">", cls)?;
