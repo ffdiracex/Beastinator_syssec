@@ -585,10 +585,10 @@ void netinspect_diff_snapshots(netinspect_t *ni) {
     }
     
     if (new_conns > 0) {
-        printf("  " COL_YELLOW "⚠ %d new connections since last snapshot" COL_RESET "\n",
+        printf("  " COL_YELLOW " %d new connections since last snapshot" COL_RESET "\n",
                new_conns);
     } else {
-        printf("  " COL_GREEN "✓ No new connections" COL_RESET "\n");
+        printf("  " COL_GREEN " No new connections" COL_RESET "\n");
     }
 }
 
@@ -713,7 +713,7 @@ void netinspect_print_alerts(netinspect_t *ni) {
            ni->alert_count);
     
     if (ni->alert_count == 0) {
-        printf("  " COL_GREEN "✓ No suspicious network activity" COL_RESET "\n");
+        printf("  " COL_GREEN " No suspicious network activity" COL_RESET "\n");
         return;
     }
     
@@ -751,7 +751,7 @@ void netinspect_print_summary(netinspect_t *ni) {
         printf("  %sSuspicious items:    %d" COL_RESET "\n",
                COL_RED, ni->suspicious_count);
     } else {
-        printf("  %s✓ No suspicious items" COL_RESET "\n", COL_GREEN);
+        printf("  %s  No suspicious items" COL_RESET "\n", COL_GREEN);
     }
 }
 
@@ -759,9 +759,9 @@ void netinspect_print_full(netinspect_t *ni) {
     if (!ni) return;
     
     printf("\n");
-    printf(COL_BOLD COL_CYAN "═══════════════════════════════════════════════════════════════\n");
+    printf(COL_BOLD COL_CYAN "=========================\n");
     printf("  NETWORK INSPECTOR\n");
-    printf("═══════════════════════════════════════════════════════════════\n" COL_RESET);
+    printf("===========================================\n" COL_RESET);
     
     netinspect_print_summary(ni);
     netinspect_print_connections(ni);
