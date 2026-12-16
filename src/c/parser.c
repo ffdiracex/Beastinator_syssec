@@ -256,10 +256,10 @@ int parser_walk_dir(const char *root, int max_depth, int verbose,
     memset(result, 0, sizeof(*result));
     
     if (verbose) {
-        printf("\n" COL_BOLD COL_CYAN "═══════════════════════════════════════\n");
+        printf("\n" COL_BOLD COL_CYAN "====================================\n");
         printf("  Parsing tree: %s (max depth: %d)\n", root,
                max_depth == 0 ? -1 : max_depth);
-        printf("═══════════════════════════════════════════════════════\n" COL_RESET);
+        printf("=========================================\n" COL_RESET);
     }
     
     return walk_recursive(root, 0, max_depth, verbose, result);
@@ -582,9 +582,9 @@ int parser_integrity_check_standard(binary_integrity_t *integrity, int verbose) 
     
     memset(integrity, 0, sizeof(*integrity));
     
-    printf("\n" COL_BOLD COL_CYAN "═══════════════════════════════════════════════════════════════\n");
+    printf("\n" COL_BOLD COL_CYAN "========================================\n");
     printf("  Binary Integrity Check — Standard Utilities\n");
-    printf("═══════════════════════════════════════════════════════════════\n" COL_RESET);
+    printf("==================================================\n" COL_RESET);
     printf("\n");
     
     for (int i = 0; STANDARD_BINARIES[i].name != NULL; i++) {
